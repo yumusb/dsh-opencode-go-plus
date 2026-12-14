@@ -18,12 +18,14 @@ test("package publishes DSH-localized Plus metadata", async () => {
 	assert.ok(manifest.files.includes("assets/*.svg"));
 	assert.match(icon, /^<svg\b/);
 	assert.ok(Buffer.byteLength(icon, "utf8") <= 256 * 1024);
-	assert.equal(manifest.version, "1.2.0");
+	// Keep the assertion release-agnostic: release.sh runs tests before the
+	// version bump, so a hard-coded version would fail on the next release.
+	assert.match(manifest.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
 	assert.equal(typeof manifest.description, "string");
 	assert.equal(manifest.engines.node, ">=22.19.0");
 	// DSH >= 0.2 decides from `engines.dsh` alone and ignores peerDependencies.
-	// The range must admit the current 0.2 prerelease line and stop before 0.3.
-	assert.equal(manifest.engines.dsh, ">=0.1.0-rc.8 <0.3.0-0");
+	// The range must admit the 0.2 and 0.3 lines.
+	assert.equal(manifest.engines.dsh, ">=0.1.0-rc.8 <0.4.0-0");
 	const dshPeerRange = ">=0.1.0-rc.8 <0.2.0 || >=0.1.1-0 <0.2.0 || >=0.1.2-0 <0.2.0 || >=0.1.3-0 <0.2.0 || >=0.1.4-0 <0.2.0 || >=0.1.5-0 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0";
 	for (const peer of [
 		"@deepseek-ai/dsh-credentials",
