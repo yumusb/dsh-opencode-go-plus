@@ -1,5 +1,8 @@
 # dsh-opencode-go-plus
 
+> [!NOTE]
+> **已迁移至 [`yumusb/dsh-plugins`](https://github.com/yumusb/dsh-plugins/tree/main/packages/opencode-go-plus)** —— 后续开发与版本发布均在 Monorepo 的 `packages/opencode-go-plus` 目录进行，npm 包名（`dsh-opencode-go-plus`）保持不变。
+
 [English](README.md) | 中文
 
 DSH 的 OpenCode GO 插件。模型清单和能力都是实时读的，不依赖 DSH 包里那份快照，所以一条路由就能用上网关的全部模型，不管它讲哪种协议。

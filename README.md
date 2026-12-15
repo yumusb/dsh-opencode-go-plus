@@ -1,5 +1,8 @@
 # dsh-opencode-go-plus
 
+> [!NOTE]
+> **Moved to [`yumusb/dsh-plugins`](https://github.com/yumusb/dsh-plugins/tree/main/packages/opencode-go-plus)** — active development and releases now happen in the monorepo (`packages/opencode-go-plus`). The npm package name (`dsh-opencode-go-plus`) is unchanged.
+
 English | [中文](README.zh.md)
 
 An OpenCode GO provider for DSH whose **model list and capabilities are read live** instead of from a snapshot shipped inside the DSH package — which is what lets one route serve every model the gateway offers, across all of its wire protocols.
